@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>💘 Valentine ?</title>
+
+  <style>
+    :root{
+      --bg1:#120611;
+      --bg2:#2a0822;
+
+      --panel: rgba(255,255,255,.10);
+      --panel2: rgba(255,255,255,.14);
+      --stroke: rgba(255,255,255,.16);
+
+      --text: rgba(255,255,255,.94);
+      --muted: rgba(255,255,255,.72);
+
+      --pink:#ff5da2;
+      --rose:#ff2d55;
+      --peach:#ffb3c7;
+      --gold:#ffd166;
+
+      --radius: 18px;
+      --radius-lg: 26px;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% -10%, rgba(255,93,162,.40), transparent 60%),
+        radial-gradient(800px 600px at 100% 10%, rgba(255,45,85,.25), transparent 55%),
+        radial-gradient(900px 700px at 40% 120%, rgba(255,209,102,.16), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+      display:flex;
+      justify-content:center;
+    }
+
+    .flowers-bg{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.18;
+      filter: blur(.2px);
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,179,199,.9) 0 1px, transparent 2px),
+        radial-gradient(circle at 30% 65%, rgba(255,179,199,.9) 0 1px, transparent 2px),
+        radial-gradient(circle at 70% 30%, rgba(255,179,199,.9) 0 1px, transparent 2px),
+        radial-gradient(circle at 85% 75%, rgba(255,179,199,.9) 0 1px, transparent 2px);
+      background-size: 140px 140px;
+      mix-blend-mode: screen;
+    }
+
+    .petals{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .petal{
+      position:absolute;
+      font-size: 22px;
+      opacity:.85;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.25));
+      animation: fall linear infinite;
+      transform: translateY(-10vh);
+    }
+    @keyframes fall{
+      0%   { transform: translateY(-12vh) translateX(0) rotate(0deg); opacity:.0; }
+      10%  { opacity:.9; }
+      100% { transform: translateY(112vh) translateX(60px) rotate(340deg); opacity:.0; }
+    }
+
+    .app{
+      width:min(920px, 100%);
+      padding: 18px 16px 30px;
+      position:relative;
+      z-index:2;
+    }
+
+    .topbar{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.07));
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .brandRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      min-width: 240px;
+    }
+    .heartDot{
+      width: 12px; height:12px; border-radius:999px;
+      background: linear-gradient(180deg, var(--rose), var(--pink));
+      box-shadow: 0 0 0 7px rgba(255,93,162,.18);
+    }
+    .brand b{ font-size: 14px; letter-spacing:.2px; }
+    .brand span{ font-size: 12px; color: var(--muted); }
+
+    .cta{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: rgba(255,255,255,.85);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space:nowrap;
+    }
+
+    .btn{
+      border:0;
+      cursor:pointer;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,45,85,.98), rgba(255,93,162,.72));
+      box-shadow: 0 14px 30px rgba(255,45,85,.22);
+      border: 1px solid rgba(255,255,255,.16);
+      font-weight: 750;
+      letter-spacing:.2px;
+      transition: transform .08s ease, filter .15s ease;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); filter:saturate(1.05); }
+
+    .question{
+      margin: 8px 2px 0;
+      padding: 12px 12px;
+      border-radius: 20px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.12);
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      line-height:1.25;
+    }
+    .question .big{
+      font-size: 16px;
+      font-weight: 850;
+      letter-spacing:.2px;
+    }
+    .question .small{
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .header{
+      margin: 18px 4px 12px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .header h1{
+      margin:0;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .header p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 720px){
+      .grid{ grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    }
+
+    .card{
+      position:relative;
+      overflow:hidden;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 14px 34px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      padding: 14px 14px 12px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, border-color .12s ease;
+      min-height: 110px;
+    }
+    .card:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.22);
+    }
+    .card:active{ transform: translateY(0px) scale(.995); }
+
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .badge{
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.18);
+      color: rgba(255,255,255,.86);
+      white-space:nowrap;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .title{
+      margin: 10px 0 6px;
+      font-size: 15px;
+      font-weight: 850;
+      letter-spacing:.2px;
+      line-height: 1.15;
+    }
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+      display:-webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow:hidden;
+    }
+
+    .glow{
+      position:absolute;
+      inset:auto -30px -40px auto;
+      width: 150px;
+      height: 150px;
+      border-radius: 999px;
+      filter: blur(18px);
+      opacity:.75;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(255,45,85,.62), transparent 60%);
+    }
+    .card[data-tone="pink"] .glow{
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(255,93,162,.62), transparent 60%);
+    }
+    .card[data-tone="gold"] .glow{
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(255,209,102,.55), transparent 60%);
+    }
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.60);
+      display:none;
+      align-items:flex-end;
+      justify-content:center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .overlay.open{ display:flex; }
+
+    .modal{
+      width:min(720px, 100%);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.08));
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 20px 70px rgba(0,0,0,.62);
+      backdrop-filter: blur(14px);
+      overflow:hidden;
+      transform: translateY(6px);
+      animation: up .12s ease-out forwards;
+    }
+    @keyframes up{ to{ transform: translateY(0); } }
+
+    .modalHead{
+      padding: 14px 14px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.14);
+    }
+    .modalHead b{ font-size: 14px; }
+    .close{
+      border:0;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.14);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 8px 10px;
+      cursor:pointer;
+      font-weight:800;
+    }
+
+    .modalBody{
+      padding: 14px;
+      display:grid;
+      gap:10px;
+    }
+
+    .kv{
+      padding: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+    }
+    .k{ color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+    .v{ font-size: 14px; line-height: 1.35; }
+
+    .bouquet{
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: 2px;
+    }
+
+    .foot{
+      margin-top: 14px;
+      color: rgba(255,255,255,.60);
+      font-size: 12px;
+      padding: 0 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="flowers-bg" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="topbar">
+      <div class="brandRow">
+        <div class="brand" title="Valentine">
+          <span class="heartDot"></span>
+          <div>
+            <b id="herName">Merveille</b><br/>
+            <span>J’ai un petit truc à te demander…</span>
+          </div>
+        </div>
+
+        <div class="cta">
+          <span class="pill">🌹 thème Valentine</span>
+          <span class="pill">🌸 fleurs incluses</span>
+          <button class="btn" id="surprise">Ouvre la surprise</button>
+        </div>
+      </div>
+
+      <div class="question">
+        <div style="font-size:22px">💌</div>
+        <div>
+          <div class="big" id="mainQuestion">Veux-tu être ma Valentine ?</div>
+          <div class="small" id="subQuestion">Clique sur une proposition juste en dessous ✨</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="header">
+      <div>
+        <h1>Propositions</h1>
+        <p>Chaque compartiment est cliquable.</p>
+      </div>
+      <p id="count" style="margin:0;color:rgba(255,255,255,.70);font-size:12px;"></p>
+    </div>
+
+    <section class="grid" id="grid" aria-label="Propositions Valentine"></section>
+
+    <div class="foot">Tout est prêt : tu peux envoyer la page telle quelle 💘</div>
+  </main>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <div class="modalHead">
+        <b id="modalTitle">💘</b>
+        <button class="close" id="close">Fermer</button>
+      </div>
+      <div class="modalBody" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const HER_NAME = "Merveille";
+    const MY_NAME  = "Daniel";
+
+    const OPTIONS = [
+      {
+        badge: "🌹 Oui",
+        title: "Évidemment",
+        sub: "Je dis oui, et je veux des câlins en prime 😌",
+        tone: "pink",
+        replyTitle: "AAAAA 💘",
+        reply: `${HER_NAME}, tu viens de me rendre super heureux 🥹<br/>Merci d’être toi.`,
+        bouquet: "💐🌹🌸"
+      },
+      {
+        badge: "🌸 Oui",
+        title: "Oui, avec plaisir",
+        sub: "On se fait un truc mignon (date, ciné, resto…)?",
+        tone: "gold",
+        replyTitle: "On est d’accord ✨",
+        reply: `Trop bien 😍<br/>Tu préfères une sortie ou un moment chill tous les deux ?`,
+        bouquet: "🌷💐🌹"
+      },
+      {
+        badge: "✨ Peut-être",
+        title: "Ça se discute 😏",
+        sub: "Je veux des fleurs (et une bonne raison).",
+        tone: "gold",
+        replyTitle: "Deal 😄",
+        reply: `OK ! J’arrive avec des fleurs 🌹<br/>Parce que je tiens à toi, vraiment.`,
+        bouquet: "🌹🌹💐"
+      },
+      {
+        badge: "🫶 Oui",
+        title: "Oui, mais doucement",
+        sub: "Je suis timide… mais je dis oui quand même.",
+        tone: "pink",
+        replyTitle: "Trop mignon 🥹",
+        reply: `Promis, tout en douceur 😌<br/>Juste nous deux, tranquille.`,
+        bouquet: "🌸💐🌷"
+      },
+      {
+        badge: "🌙 Réponse",
+        title: "Je te réponds en message",
+        sub: "Je clique et je t’écris juste après.",
+        tone: "gold",
+        replyTitle: "Parfait 📩",
+        reply: `Ça marche !<br/>Je t’attends ${HER_NAME} 😘`,
+        bouquet: "💐🌸"
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+    const count = document.getElementById("count");
+    const overlay = document.getElementById("overlay");
+    const closeBtn = document.getElementById("close");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+
+    document.getElementById("herName").textContent = HER_NAME;
+
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[m]));
+    }
+
+    function render(){
+      grid.innerHTML = "";
+      OPTIONS.forEach((it) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.tabIndex = 0;
+        card.setAttribute("role","button");
+        card.dataset.tone = it.tone || "pink";
+
+        card.innerHTML = `
+          <div class="row">
+            <div class="badge">${escapeHtml(it.badge)}</div>
+            <div style="opacity:.75;font-size:12px;">›</div>
+          </div>
+          <div class="title">${escapeHtml(it.title)}</div>
+          <p class="sub">${escapeHtml(it.sub)}</p>
+          <div class="glow" aria-hidden="true"></div>
+        `;
+
+        const open = () => openModal(it);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => {
+          if(e.key === "Enter" || e.key === " "){
+            e.preventDefault();
+            open();
+          }
+        });
+
+        grid.appendChild(card);
+      });
+
+      count.textContent = `${OPTIONS.length} propositions`;
+    }
+
+    function openModal(item){
+      modalTitle.textContent = item.replyTitle || "💘";
+      modalBody.innerHTML = `
+        <div class="kv">
+          <div class="k">Message</div>
+          <div class="v">${item.reply}</div>
+        </div>
+        <div class="kv">
+          <div class="k">De</div>
+          <div class="v">${escapeHtml(MY_NAME)} → ${escapeHtml(HER_NAME)}</div>
+        </div>
+        <div class="kv">
+          <div class="k">Un petit bouquet pour toi</div>
+          <div class="v bouquet">${escapeHtml(item.bouquet || "💐🌹🌸")}</div>
+        </div>
+      `;
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden","false");
+    }
+
+    function closeModal(){
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden","true");
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e) => {
+      if(e.target === overlay) closeModal();
+    });
+    window.addEventListener("keydown", (e) => {
+      if(e.key === "Escape" && overlay.classList.contains("open")) closeModal();
+    });
+
+    document.getElementById("surprise").addEventListener("click", () => {
+      openModal({
+        replyTitle: "💌 Surprise",
+        reply: `Hey ${HER_NAME}…<br/><b>Veux-tu être ma Valentine ?</b> 😳💘`,
+        bouquet: "💐🌹🌸🌷"
+      });
+    });
+
+    render();
+
+    const petals = document.getElementById("petals");
+    const FLOWERS = ["🌸","🌷","🌹","🌺","💮","🪷"];
+
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    function spawnPetal(){
+      const el = document.createElement("div");
+      el.className = "petal";
+      el.textContent = FLOWERS[Math.floor(Math.random()*FLOWERS.length)];
+
+      const startX = rand(0, 100);
+      const dur = rand(7, 14);
+      const delay = rand(0, 3);
+      const size = rand(18, 30);
+
+      el.style.left = startX + "vw";
+      el.style.animationDuration = dur + "s";
+      el.style.animationDelay = delay + "s";
+      el.style.fontSize = size + "px";
+      el.style.opacity = rand(.45, .95);
+
+      petals.appendChild(el);
+      setTimeout(() => el.remove(), (dur + delay) * 1000 + 400);
+    }
+
+    for(let i=0;i<10;i++) spawnPetal();
+    setInterval(() => spawnPetal(), 650);
+  </script>
+</body>
+</html>
